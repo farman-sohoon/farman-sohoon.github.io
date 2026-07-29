@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farman Qadri - Software Engineer and Growth Marketer</title>
+<meta name="description" content="Full-stack engineer and performance marketer. I build the product, then the demand for it.">
+<meta name="theme-color" content="#0e1012">
+
+<!-- Open Graph. Replace the image URL with a real 1200x630 asset before launch. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Farman Qadri - Software Engineer and Growth Marketer">
+<meta property="og:description" content="Full-stack engineer and performance marketer. I build the product, then the demand for it.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   TOKENS
+   Radius system (one documented rule, followed everywhere):
+     interactive controls = pill (999px) | cards & media = 18px | tags = 8px
+   Accent = persimmon. Two tuned stops per theme so button text always
+   clears WCAG AA against its own background.
+   ========================================================================== */
+:root {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --r-card: 18px;
+  --r-tag: 8px;
+  --r-pill: 999px;
+
+  --wrap: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-y: clamp(4.5rem, 9vw, 8.5rem);
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark is the default expression of the brand. */
+:root, :root[data-theme="dark"] {
+  --bg:          #0e1012;
+  --bg-elev:     #15181b;
+  --bg-sunk:     #0a0c0d;
+  --text:        #edeeef;
+  --text-soft:   #b9bfc4;
+  --text-mute:   #8b9298;
+  --line:        rgba(255,255,255,0.10);
+  --line-strong: rgba(255,255,255,0.18);
+  --accent:      #f0764a;  /* 6.6:1 on --bg  */
+  --accent-btn:  #f0764a;
+  --on-accent:   #14100e;  /* dark text on accent fill */
+  --accent-wash: rgba(240,118,74,0.12);
+  --shadow:      0 24px 60px rgba(0,0,0,0.45);
+}
+
+:root[data-theme="light"] {
+  --bg:          #fafafa;
+  --bg-elev:     #ffffff;
+  --bg-sunk:     #f1f2f2;
+  --text:        #16181a;
+  --text-soft:   #4a5054;
+  --text-mute:   #6b7176;
+  --line:        rgba(0,0,0,0.10);
+  --line-strong: rgba(0,0,0,0.18);
+  --accent:      #b8431f;  /* 5.2:1 on --bg  */
+  --accent-btn:  #b8431f;
+  --on-accent:   #ffffff;  /* 5.4:1 on accent fill */
+  --accent-wash: rgba(184,67,31,0.09);
+  --shadow:      0 20px 50px rgba(16,18,20,0.10);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  margin: 0;
+}
+p { margin: 0; }
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: absolute; left: 50%; top: -100px; transform: translateX(-50%);
+  z-index: 100; padding: 0.7rem 1.1rem; border-radius: var(--r-pill);
+  background: var(--accent-btn); color: var(--on-accent);
+  font-weight: 600; text-decoration: none; transition: top 0.2s var(--ease);
+}
+.skip:focus { top: 0.75rem; }
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Single eyebrow allowance for the whole page (used once, on Selected work). */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  white-space: nowrap;                 /* CTA labels never wrap */
+  padding: 0.8rem 1.4rem;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.95rem; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+  transition: transform 0.18s var(--ease), background 0.18s var(--ease),
+              border-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.btn--primary { background: var(--accent-btn); color: var(--on-accent); }
+.btn--primary:hover { transform: translateY(-2px); }
+.btn--primary:active { transform: translateY(0) scale(0.985); }
+
+.btn--ghost {
+  background: transparent; color: var(--text);
+  border-color: var(--line-strong);
+}
+.btn--ghost:hover { border-color: var(--text); transform: translateY(-2px); }
+.btn--ghost:active { transform: translateY(0) scale(0.985); }
+
+.btn--sm { padding: 0.55rem 1.05rem; font-size: 0.875rem; }
+
+/* ==========================================================================
+   NAV  (single line at desktop, 68px tall)
+   ========================================================================== */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  height: 68px;
+  display: flex; align-items: center;
+  background: var(--bg);                                        /* fallback */
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid var(--line);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nav { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+.nav__inner { display: flex; align-items: center; gap: 1.5rem; width: 100%; }
+
+.brand {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.02rem;
+  letter-spacing: -0.02em; text-decoration: none; margin-right: auto;
+}
+.brand span { color: var(--accent); }
+
+.nav__links { display: flex; align-items: center; gap: 1.75rem; }
+.nav__links a {
+  font-size: 0.92rem; font-weight: 500; color: var(--text-soft);
+  text-decoration: none; transition: color 0.16s var(--ease);
+}
+.nav__links a:hover { color: var(--text); }
+
+.themetoggle {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line-strong); border-radius: var(--r-pill);
+  background: transparent; color: var(--text-soft);
+  font-family: var(--font-mono); font-size: 0.72rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  cursor: pointer; transition: color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.themetoggle:hover { color: var(--text); border-color: var(--text); }
+
+.burger {
+  display: none;
+  width: 42px; height: 42px; padding: 0;
+  background: transparent; border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill); cursor: pointer;
+}
+.burger i {
+  display: block; width: 16px; height: 1.5px; margin: 3px auto;
+  background: var(--text); transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+.burger[aria-expanded="true"] i:nth-child(1) { transform: translateY(4.5px) rotate(45deg); }
+.burger[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] i:nth-child(3) { transform: translateY(-4.5px) rotate(-45deg); }
+
+.mobilemenu { display: none; }
+
+/* Mobile nav collapse */
+@media (max-width: 860px) {
+  .nav__links, .nav > .wrap .btn--primary { display: none; }
+  .burger { display: block; }
+  .mobilemenu {
+    display: block; position: fixed; inset: 68px 0 auto 0; z-index: 49;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+    transform: translateY(-8px); opacity: 0; pointer-events: none;
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .mobilemenu[data-open="true"] { opacity: 1; transform: none; pointer-events: auto; }
+  .mobilemenu ul { list-style: none; margin: 0; padding: 0.5rem var(--gutter) 0.25rem; }
+  .mobilemenu li + li { border-top: 1px solid var(--line); }
+  .mobilemenu a {
+    display: block; padding: 0.95rem 0; font-size: 1.05rem;
+    font-weight: 500; text-decoration: none;
+  }
+  .mobilemenu .btn { margin-top: 1rem; width: 100%; justify-content: center; }
+}
+
+/* ==========================================================================
+   HERO  (asymmetric split, fits the initial viewport)
+   ========================================================================== */
+.hero {
+  padding-top: clamp(2.5rem, 5vw, 6rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+.hero__grid {
+  display: grid; gap: clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+}
+.hero h1 { font-size: clamp(2.55rem, 6.2vw, 4.9rem); }
+.hero h1 em {
+  font-style: italic; font-weight: 700; color: var(--accent);
+  line-height: 1.12; padding-bottom: 0.08em; display: inline-block;
+}
+.hero__sub {
+  margin-top: 1.5rem; max-width: 46ch;
+  font-size: clamp(1rem, 1.5vw, 1.15rem); color: var(--text-soft);
+}
+.hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+
+.portrait {
+  position: relative; border-radius: var(--r-card); overflow: hidden;
+  background: var(--bg-sunk); border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  aspect-ratio: 4 / 5;
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .portrait { max-width: 380px; aspect-ratio: 1 / 1; order: -1; }
+}
+
+/* ==========================================================================
+   STACK STRIP  (logos only, no category labels, sits under the hero)
+   ========================================================================== */
+.stack {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+  background: var(--bg-sunk);
+}
+.stack__row {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: clamp(1.75rem, 5vw, 3.5rem);
+  justify-content: space-between;
+}
+.stack__row img {
+  height: 26px; width: auto;
+  opacity: 0.75; transition: opacity 0.2s var(--ease);
+}
+.stack__row img:hover { opacity: 1; }
+
+/* ==========================================================================
+   DUAL TRACK  (two columns, hairline divided, no cards)
+   ========================================================================== */
+.section { padding-block: var(--section-y); }
+.section__head { max-width: 34ch; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.section__head h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+.section__head p { margin-top: 1rem; color: var(--text-soft); max-width: 58ch; }
+
+.tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.track { padding: clamp(1.75rem, 3vw, 2.75rem) 0; }
+.track:first-child {
+  border-right: 1px solid var(--line);
+  padding-right: clamp(1.75rem, 4vw, 3.5rem);
+}
+.track:last-child { padding-left: clamp(1.75rem, 4vw, 3.5rem); }
+.track h3 { font-size: 1.35rem; }
+.track__lead { margin-top: 0.85rem; color: var(--text-soft); max-width: 44ch; }
+.track ul { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 0.9rem; }
+.track li {
+  position: relative; padding-left: 1.5rem;
+  font-size: 0.96rem; color: var(--text-soft);
+}
+.track li::before {
+  content: ""; position: absolute; left: 0; top: 0.66em;
+  width: 9px; height: 1.5px; background: var(--accent);
+}
+.track__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.75rem; }
+.tag {
+  padding: 0.3rem 0.6rem; border-radius: var(--r-tag);
+  background: var(--accent-wash); color: var(--accent);
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: -0.01em;
+}
+@media (max-width: 820px) {
+  .tracks { grid-template-columns: 1fr; }
+  .track:first-child {
+    border-right: 0; border-bottom: 1px solid var(--line);
+    padding-right: 0; padding-bottom: 2.25rem;
+  }
+  .track:last-child { padding-left: 0; padding-top: 2.25rem; }
+}
+
+/* ==========================================================================
+   WORK  (bento, exactly three cells: one featured + two)
+   ========================================================================== */
+.work__head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 2rem; margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+.work__head h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); margin-top: 0.6rem; }
+
+.bento { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 1.6vw, 1.35rem); }
+
+.proj {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--r-card);
+  background: var(--bg-elev); text-decoration: none;
+  transition: transform 0.28s var(--ease), border-color 0.28s var(--ease);
+}
+.proj:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+.proj:active { transform: translateY(-1px); }
+
+.proj--feature { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; }
+.proj__media { background: var(--bg-sunk); overflow: hidden; }
+.proj__media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+.proj:hover .proj__media img { transform: scale(1.035); }
+.proj--feature .proj__media { min-height: 320px; }
+.proj:not(.proj--feature) .proj__media { aspect-ratio: 16 / 10; }
+
+.proj__body { padding: clamp(1.5rem, 2.6vw, 2.25rem); display: flex; flex-direction: column; }
+.proj--feature .proj__body { justify-content: center; }
+.proj__body h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); }
+.proj__body p { margin-top: 0.75rem; color: var(--text-soft); font-size: 0.95rem; }
+.proj__meta {
+  margin-top: 1.5rem; display: flex; align-items: center; gap: 0.75rem;
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-mute);
+}
+.proj__out { margin-top: 1.5rem; font-weight: 600; color: var(--accent); font-size: 0.92rem; }
+
+@media (max-width: 820px) {
+  .bento { grid-template-columns: 1fr; }
+  .proj--feature { grid-column: span 1; grid-template-columns: 1fr; }
+  .proj--feature .proj__media { min-height: 0; aspect-ratio: 16 / 10; }
+}
+
+/* ==========================================================================
+   RESULTS  (plain numeric band, mono figures, no cards)
+   ========================================================================== */
+.results { border-top: 1px solid var(--line); background: var(--bg-sunk); }
+.results__grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+.result__num {
+  font-family: var(--font-mono); font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1; letter-spacing: -0.05em; color: var(--accent);
+}
+.result__label { margin-top: 1rem; font-weight: 600; font-size: 1rem; }
+.result__note { margin-top: 0.35rem; color: var(--text-mute); font-size: 0.9rem; }
+@media (max-width: 720px) { .results__grid { grid-template-columns: 1fr; gap: 2.25rem; } }
+
+/* ==========================================================================
+   QUOTE
+   ========================================================================== */
+.quote { max-width: 780px; }
+.quote blockquote {
+  margin: 0; font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(1.35rem, 2.8vw, 2rem); line-height: 1.32;
+  letter-spacing: -0.02em;
+}
+.quote figcaption { margin-top: 1.75rem; font-size: 0.95rem; color: var(--text-mute); }
+.quote figcaption strong { color: var(--text); font-weight: 600; }
+
+/* ==========================================================================
+   CONTACT + FOOTER
+   ========================================================================== */
+.contact { border-top: 1px solid var(--line); }
+.contact__grid {
+  display: grid; grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 5vw, 4rem); align-items: end;
+}
+.contact h2 { font-size: clamp(2.1rem, 5vw, 3.6rem); }
+.contact p { margin-top: 1.25rem; color: var(--text-soft); max-width: 44ch; }
+.contact__side { display: grid; gap: 1.25rem; justify-items: start; }
+.contact__mail {
+  font-family: var(--font-mono); font-size: 0.95rem; color: var(--text-soft);
+  text-decoration: none; border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px; transition: color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.contact__mail:hover { color: var(--text); border-color: var(--accent); }
+.contact__social { display: flex; gap: 1.5rem; }
+.contact__social a { font-size: 0.92rem; color: var(--text-soft); text-decoration: none; }
+.contact__social a:hover { color: var(--accent); }
+@media (max-width: 820px) { .contact__grid { grid-template-columns: 1fr; } }
+
+.footer { border-top: 1px solid var(--line); padding-block: 2rem; }
+.footer__inner {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  justify-content: space-between; align-items: center;
+  font-size: 0.85rem; color: var(--text-mute);
+}
+
+/* ==========================================================================
+   SCROLL REVEAL  (IntersectionObserver driven, transform + opacity only)
+   ========================================================================== */
+[data-reveal] { opacity: 0; transform: translateY(22px); }
+[data-reveal].is-in {
+  opacity: 1; transform: none;
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-reveal].is-in { opacity: 1; transform: none; transition: none; }
+  .proj:hover, .btn--primary:hover, .btn--ghost:hover { transform: none; }
+  .proj:hover .proj__media img { transform: none; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top">Farman Qadri<span>.</span></a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#approach">Approach</a>
+      <a href="#work">Work</a>
+      <a href="#results">Results</a>
+    </nav>
+
+    <button class="themetoggle" id="themeBtn" type="button" aria-pressed="true">
+      <span id="themeLabel">Dark</span>
+    </button>
+
+    <a class="btn btn--primary btn--sm" href="#contact">Get in touch</a>
+
+    <button class="burger" id="burger" type="button" aria-expanded="false"
+            aria-controls="mobilemenu" aria-label="Toggle menu">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<div class="mobilemenu" id="mobilemenu" data-open="false">
+  <ul>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#results">Results</a></li>
+  </ul>
+  <div style="padding: 0 var(--gutter) 1.5rem;">
+    <a class="btn btn--primary" href="#contact">Get in touch</a>
+  </div>
+</div>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <h1 data-reveal>Engineer who markets.<br><em>Marketer</em> who ships.</h1>
+        <p class="hero__sub" data-reveal style="--d:80ms">
+          I build the product, then the demand for it. Full-stack engineering on one
+          side, performance marketing on the other.
+        </p>
+        <div class="hero__cta" data-reveal style="--d:160ms">
+          <a class="btn btn--primary" href="#work">View work</a>
+          <a class="btn btn--ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <!-- REPLACE: swap this placeholder for a real headshot, 900x1100 or larger. -->
+      <div class="portrait" data-reveal style="--d:120ms">
+        <img src="https://picsum.photos/seed/farman-qadri-studio-desk/900/1100?grayscale"
+             width="900" height="1100" alt="Farman Qadri at work" loading="eager" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STACK STRIP ===================== -->
+  <section class="stack" aria-label="Tools and platforms">
+    <div class="wrap stack__row">
+      <img src="https://cdn.simpleicons.org/typescript/71717a/8b9298"      alt="TypeScript"        width="26" height="26" loading="lazy">
+      <img src="https://cdn.simpleicons.org/react/71717a/8b9298"           alt="React"             width="26" height="26" loading="lazy">
+      <img src="https://cdn.simpleicons.org/nodedotjs/71717a/8b9298"       alt="Node.js"           width="26" height="26" loading="lazy">
+      <img src="https://cdn.simpleicons.org/postgresql/71717a/8b9298"      alt="PostgreSQL"        width="26" height="26" loading="lazy">
+      <img src="https://cdn.simpleicons.org/python/71717a/8b9298"          alt="Python"            width="26" height="26" loading="lazy">
+      <img src="https://cdn.simpleicons.org/docker/71717a/8b9298"          alt="Docker"            width="26" height="26" loading="lazy">
+      <img src="https://cdn.simpleicons.org/googleads/71717a/8b9298"       alt="Google Ads"        width="26" height="26" loading="lazy">
+      <img src="https://cdn.simpleicons.org/googleanalytics/71717a/8b9298" alt="Google Analytics"  width="26" height="26" loading="lazy">
+      <img src="https://cdn.simpleicons.org/hubspot/71717a/8b9298"         alt="HubSpot"           width="26" height="26" loading="lazy">
+    </div>
+  </section>
+
+  <!-- ===================== DUAL TRACK ===================== -->
+  <section class="section" id="approach">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <h2>Two skills, one loop.</h2>
+        <p>
+          Most teams hand the build to engineers and the growth to an agency, then
+          spend a quarter translating between them. I close that loop.
+        </p>
+      </div>
+
+      <div class="tracks">
+        <article class="track" data-reveal>
+          <h3>Engineering</h3>
+          <p class="track__lead">
+            Production systems that hold up under real traffic and stay cheap to change.
+          </p>
+          <ul>
+            <li>Full-stack product work in TypeScript, React and Node</li>
+            <li>API design, data modelling and Postgres performance</li>
+            <li>Cloud infrastructure, CI pipelines and observability</li>
+            <li>Rescue work on codebases that outgrew their first architecture</li>
+          </ul>
+          <div class="track__tags">
+            <span class="tag">TypeScript</span>
+            <span class="tag">React</span>
+            <span class="tag">Node</span>
+            <span class="tag">Postgres</span>
+            <span class="tag">AWS</span>
+          </div>
+        </article>
+
+        <article class="track" data-reveal style="--d:100ms">
+          <h3>Digital marketing</h3>
+          <p class="track__lead">
+            Acquisition treated as an engineering problem: instrumented, tested, compounding.
+          </p>
+          <ul>
+            <li>Paid search and paid social, built around margin not clicks</li>
+            <li>Technical SEO, site speed and content architecture</li>
+            <li>Analytics, server-side tracking and clean attribution</li>
+            <li>Lifecycle automation and conversion rate work</li>
+          </ul>
+          <div class="track__tags">
+            <span class="tag">Google Ads</span>
+            <span class="tag">GA4</span>
+            <span class="tag">SEO</span>
+            <span class="tag">CRO</span>
+            <span class="tag">Lifecycle</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WORK ===================== -->
+  <section class="section" id="work" style="padding-top:0">
+    <div class="wrap">
+      <div class="work__head" data-reveal>
+        <div>
+          <span class="eyebrow">Selected work</span>
+          <h2>Three that moved a number.</h2>
+        </div>
+      </div>
+
+      <!-- REPLACE: project copy, links and imagery below are placeholders. -->
+      <div class="bento">
+        <a class="proj proj--feature" href="#contact" data-reveal>
+          <div class="proj__media">
+            <img src="https://picsum.photos/seed/halcyon-freight-logistics-platform/1200/900"
+                 width="1200" height="900" alt="Halcyon Freight booking platform" loading="lazy">
+          </div>
+          <div class="proj__body">
+            <h3>Halcyon Freight</h3>
+            <p>
+              Rebuilt a booking platform that was losing quotes at checkout, then
+              restructured paid search around lane profitability instead of volume.
+            </p>
+            <div class="proj__meta"><span>Platform rebuild</span><span>+</span><span>Paid search</span></div>
+            <span class="proj__out">Cost per booked load down 41% &rarr;</span>
+          </div>
+        </a>
+
+        <a class="proj" href="#contact" data-reveal style="--d:90ms">
+          <div class="proj__media">
+            <img src="https://picsum.photos/seed/kestrel-supply-commerce-warehouse/900/600"
+                 width="900" height="600" alt="Kestrel Supply Co. storefront" loading="lazy">
+          </div>
+          <div class="proj__body">
+            <h3>Kestrel Supply Co.</h3>
+            <p>
+              Headless commerce migration paired with a technical SEO rebuild of
+              4,100 product pages.
+            </p>
+            <div class="proj__meta"><span>Headless commerce</span><span>+</span><span>SEO</span></div>
+            <span class="proj__out">Organic revenue up 2.8x &rarr;</span>
+          </div>
+        </a>
+
+        <a class="proj" href="#contact" data-reveal style="--d:150ms">
+          <div class="proj__media">
+            <img src="https://picsum.photos/seed/verso-health-clinic-software/900/600"
+                 width="900" height="600" alt="Verso Health intake tooling" loading="lazy">
+          </div>
+          <div class="proj__body">
+            <h3>Verso Health</h3>
+            <p>
+              Internal intake tooling plus a lifecycle programme that replaced three
+              disconnected email tools.
+            </p>
+            <div class="proj__meta"><span>Internal tooling</span><span>+</span><span>Lifecycle</span></div>
+            <span class="proj__out">Onboarding time cut to 6 days &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESULTS ===================== -->
+  <section class="section results" id="results">
+    <div class="wrap">
+      <!-- REPLACE: sample figures. Swap for your own verified numbers. -->
+      <div class="results__grid">
+        <div data-reveal>
+          <div class="result__num">4.6x</div>
+          <div class="result__label">Blended return on ad spend</div>
+          <p class="result__note">Averaged across seven client accounts in 2025.</p>
+        </div>
+        <div data-reveal style="--d:90ms">
+          <div class="result__num">$3.4M</div>
+          <div class="result__label">Pipeline attributed</div>
+          <p class="result__note">Tracked server side, deduplicated against CRM.</p>
+        </div>
+        <div data-reveal style="--d:180ms">
+          <div class="result__num">11</div>
+          <div class="result__label">Products shipped to production</div>
+          <p class="result__note">From first commit to paying customers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUOTE ===================== -->
+  <section class="section">
+    <div class="wrap">
+      <figure class="quote" data-reveal>
+        <blockquote>
+          &ldquo;He shipped the integration our roadmap had parked twice, then found the
+          tracking bug that had been hiding half our signups.&rdquo;
+        </blockquote>
+        <figcaption>
+          <strong>Nadia Okonkwo</strong>, VP Growth, Kestrel Supply Co.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact__grid">
+      <div data-reveal>
+        <h2>Got something that needs building and selling?</h2>
+        <p>
+          I take on two projects at a time, usually a build with a growth mandate
+          attached. Tell me what the number is and I will tell you if I can move it.
+        </p>
+      </div>
+      <div class="contact__side" data-reveal style="--d:100ms">
+        <a class="btn btn--primary" href="mailto:farman.sohoon@gmail.com">Get in touch</a>
+        <a class="contact__mail" href="mailto:farman.sohoon@gmail.com">farman.sohoon@gmail.com</a>
+        <div class="contact__social">
+          <a href="#" rel="me">GitHub</a>
+          <a href="#" rel="me">LinkedIn</a>
+          <a href="#" rel="me">Read.cv</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <span>&copy; <span id="year">2026</span> Farman Qadri</span>
+    <span class="mono">Engineering and growth, one operator</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Theme: system preference first, manual choice persisted ---------- */
+  var root = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  var label = document.getElementById("themeLabel");
+  var meta = document.querySelector('meta[name="theme-color"]');
+
+  function apply(theme) {
+    root.setAttribute("data-theme", theme);
+    label.textContent = theme === "dark" ? "Dark" : "Light";
+    btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0e1012" : "#fafafa");
+  }
+
+  var stored = null;
+  try { stored = localStorage.getItem("theme"); } catch (e) {}
+  apply(stored || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+
+  btn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    apply(next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  /* ---------- Mobile menu ---------- */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("mobilemenu");
+
+  function setMenu(open) {
+    menu.setAttribute("data-open", open ? "true" : "false");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  burger.addEventListener("click", function () {
+    setMenu(menu.getAttribute("data-open") !== "true");
+  });
+  menu.addEventListener("click", function (e) {
+    if (e.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setMenu(false);
+  });
+
+  /* ---------- Scroll reveal: hierarchy cue as sections enter view ---------- */
+  var items = document.querySelectorAll("[data-reveal]");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach(function (el) { el.classList.add("is-in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
